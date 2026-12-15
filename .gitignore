@@ -1,0 +1,21 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+*~
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+
+# Database temporary files
+*.pid
+*.sock
