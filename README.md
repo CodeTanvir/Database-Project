@@ -6,6 +6,7 @@ A database project for the Database Fundamentals & Systems course.
 - DBMS: MySQL
 - Group Size: 2 Students
 - Project Scope: Moderate
+- Report file: https://nuisteducn1-my.sharepoint.com/:w:/g/personal/202453080140_nuist_edu_cn/IQAKTRvQg3YpRJgcT-1RK5hqAV7QA5WMz7TsIl8EedxABuQ?e=AxaZgx
 
 ## Project Objective
 To design and implement a relational database for managing hotel guests, room types, rooms, reservations, and payments.
