@@ -40,7 +40,7 @@ CREATE TABLE `guests` (
   `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`guest_id`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=128 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=101 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -72,7 +72,7 @@ CREATE TABLE `payments` (
   KEY `fk_payments_reservations` (`reservation_id`),
   CONSTRAINT `fk_payments_reservations` FOREIGN KEY (`reservation_id`) REFERENCES `reservations` (`reservation_id`),
   CONSTRAINT `chk_payment_amount` CHECK ((`amount` >= 0))
-) ENGINE=InnoDB AUTO_INCREMENT=319 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=306 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -105,12 +105,13 @@ CREATE TABLE `reservations` (
   PRIMARY KEY (`reservation_id`),
   KEY `fk_reservations_guests` (`guest_id`),
   KEY `fk_reservations_rooms` (`room_id`),
+  KEY `idx_reservations_status` (`reservation_status`),
   CONSTRAINT `fk_reservations_guests` FOREIGN KEY (`guest_id`) REFERENCES `guests` (`guest_id`),
   CONSTRAINT `fk_reservations_rooms` FOREIGN KEY (`room_id`) REFERENCES `rooms` (`room_id`),
   CONSTRAINT `chk_nightly_rate` CHECK ((`nightly_rate` >= 0)),
   CONSTRAINT `chk_number_of_guests` CHECK ((`number_of_guests` > 0)),
   CONSTRAINT `chk_reservation_dates` CHECK ((`check_out_date` > `check_in_date`))
-) ENGINE=InnoDB AUTO_INCREMENT=256 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=201 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -170,7 +171,7 @@ CREATE TABLE `rooms` (
   UNIQUE KEY `room_number` (`room_number`),
   KEY `fk_rooms_room_types` (`room_type_id`),
   CONSTRAINT `fk_rooms_room_types` FOREIGN KEY (`room_type_id`) REFERENCES `room_types` (`room_type_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=64 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=41 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -182,6 +183,14 @@ LOCK TABLES `rooms` WRITE;
 INSERT INTO `rooms` VALUES (1,4,'R031',4,'AVAILABLE'),(2,3,'R021',3,'AVAILABLE'),(3,2,'R011',2,'AVAILABLE'),(4,1,'R001',1,'AVAILABLE'),(5,4,'R032',4,'AVAILABLE'),(6,3,'R022',3,'AVAILABLE'),(7,2,'R012',2,'AVAILABLE'),(8,1,'R002',1,'AVAILABLE'),(9,4,'R033',4,'AVAILABLE'),(10,3,'R023',3,'AVAILABLE'),(11,2,'R013',2,'AVAILABLE'),(12,1,'R003',1,'AVAILABLE'),(13,4,'R034',4,'AVAILABLE'),(14,3,'R024',3,'AVAILABLE'),(15,2,'R014',2,'AVAILABLE'),(16,1,'R004',1,'AVAILABLE'),(17,4,'R035',4,'AVAILABLE'),(18,3,'R025',3,'AVAILABLE'),(19,2,'R015',2,'AVAILABLE'),(20,1,'R005',1,'AVAILABLE'),(21,4,'R036',4,'AVAILABLE'),(22,3,'R026',3,'AVAILABLE'),(23,2,'R016',2,'AVAILABLE'),(24,1,'R006',1,'AVAILABLE'),(25,4,'R037',4,'AVAILABLE'),(26,3,'R027',3,'AVAILABLE'),(27,2,'R017',2,'AVAILABLE'),(28,1,'R007',1,'AVAILABLE'),(29,4,'R038',4,'AVAILABLE'),(30,3,'R028',3,'AVAILABLE'),(31,2,'R018',2,'AVAILABLE'),(32,1,'R008',1,'AVAILABLE'),(33,4,'R039',4,'AVAILABLE'),(34,3,'R029',3,'AVAILABLE'),(35,2,'R019',2,'AVAILABLE'),(36,1,'R009',1,'AVAILABLE'),(37,4,'R040',4,'AVAILABLE'),(38,3,'R030',3,'AVAILABLE'),(39,2,'R020',2,'AVAILABLE'),(40,1,'R010',1,'AVAILABLE');
 /*!40000 ALTER TABLE `rooms` ENABLE KEYS */;
 UNLOCK TABLES;
+
+--
+-- Dumping events for database 'hotel_reservation_db'
+--
+
+--
+-- Dumping routines for database 'hotel_reservation_db'
+--
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -192,4 +201,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-15 21:50:29
+-- Dump completed on 2026-12-21  1:52:41
